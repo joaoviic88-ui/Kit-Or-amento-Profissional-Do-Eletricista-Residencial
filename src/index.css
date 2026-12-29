@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-brand-navy: #0a2e66;
+  --color-brand-navy-dark: #07214a;
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-hover: #1d4ed8;
+  --color-brand-ice: #f0f5ff;
+  --color-brand-ice-soft: #f7faff;
+  --color-brand-border: #dce6f5;
+  --color-brand-alert: #c81e1e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left,
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.marquee-track-left {
+  animation: marquee-left 48s linear infinite;
+}
+
+.marquee-track-right {
+  animation: marquee-right 48s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrapper:hover .marquee-track-left,
+  .marquee-wrapper:hover .marquee-track-right,
+  .marquee-wrapper:focus-within .marquee-track-left,
+  .marquee-wrapper:focus-within .marquee-track-right {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D expansive card system (faithful blue/white palette) */
+.card-3d-stage {
+  perspective: 1100px;
+}
+
+.card-3d {
+  position: relative;
+  border-color: #cfe0f5;
+  border-bottom-width: 4px;
+  border-bottom-color: #b4ccf0;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 10px 22px -12px rgba(10, 46, 102, 0.2),
+    0 20px 36px -22px rgba(37, 99, 235, 0.22);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover {
+    border-color: #93c5fd;
+    border-bottom-color: #2563eb;
+    transform: translate3d(0, -6px, 0) scale(1.02) rotateX(1.5deg);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 1) inset,
+      0 18px 34px -12px rgba(10, 46, 102, 0.26),
+      0 28px 50px -22px rgba(37, 99, 235, 0.34);
+  }
+
+  .card-3d-wide:hover {
+    border-color: #93c5fd;
+    border-bottom-color: #2563eb;
+    transform: translate3d(0, -5px, 0) scale(1.012);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 1) inset,
+      0 20px 40px -14px rgba(10, 46, 102, 0.24),
+      0 32px 54px -24px rgba(37, 99, 235, 0.3);
+  }
+}
+
+.card-3d:active,
+.card-3d-wide:active {
+  transform: translate3d(0, -1px, 0) scale(0.99);
+}
+
+.card-3d-featured {
+  border-color: #60a5fa;
+  border-bottom-width: 5px;
+  border-bottom-color: #1d4ed8;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 14px 28px -12px rgba(37, 99, 235, 0.28),
+    0 24px 44px -22px rgba(10, 46, 102, 0.26);
+}
+
+.card-3d-danger {
+  border-color: #e2e8f0;
+  border-bottom-width: 4px;
+  border-bottom-color: #cbd5e1;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 10px 22px -14px rgba(15, 23, 42, 0.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d-danger:hover {
+    border-color: #cbd5e1;
+    border-bottom-color: #94a3b8;
+    transform: translate3d(0, -5px, 0) scale(1.015);
+    box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.22);
+  }
+}
+
+.card-3d-icon {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 6px 14px -6px rgba(37, 99, 235, 0.35);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .card-3d-icon {
+  transform: translate3d(0, -3px, 0) scale(1.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 10px 20px -6px rgba(37, 99, 235, 0.48);
+}
+
+/* Smooth scroll-reveal entrance */
+.card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.97);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-3d,
+  .card-3d-wide,
+  .card-3d-danger,
+  .card-3d-icon {
+    transition: none;
+  }
+
+  .card-3d:hover,
+  .card-3d-wide:hover,
+  .card-3d-danger:hover,
+  .group:hover .card-3d-icon {
+    transform: none;
+  }
+
+  .pro-card-spotlight,
+  .cta-pulse {
+    animation: none;
+  }
+}
+
+@keyframes pro-spotlight-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 1) inset,
+      0 16px 36px -10px rgba(37, 99, 235, 0.34),
+      0 0 0 0 rgba(37, 99, 235, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 1) inset,
+      0 22px 46px -8px rgba(37, 99, 235, 0.44),
+      0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes cta-pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 24px -6px rgba(37, 99, 235, 0.55),
+      0 0 0 0 rgba(37, 99, 235, 0.42);
+  }
+  50% {
+    transform: scale(1.022);
+    box-shadow:
+      0 14px 30px -6px rgba(37, 99, 235, 0.68),
+      0 0 0 8px rgba(37, 99, 235, 0);
+  }
+}
+
+.pro-card-spotlight {
+  border-color: #2563eb;
+  border-bottom-width: 6px;
+  border-bottom-color: #1d4ed8;
+  background-image: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  animation: pro-spotlight-glow 3s ease-in-out infinite;
+}
+
+.cta-pulse {
+  animation: cta-pulse-ring 2.2s ease-in-out infinite;
+}
+
+.cta-pulse:hover {
+  animation-play-state: paused;
+}

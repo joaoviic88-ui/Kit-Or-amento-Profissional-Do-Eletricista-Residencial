@@ -1,0 +1,6 @@
+{
+  "name": "Kit Orçamento Profissional do Eletricista Residencial",
+  "description": "Calcule materiais, mão de obra e margem de lucro e monte orçamentos elétricos profissionais com calculadoras, modelos editáveis e ferramentas práticas para eletricistas residenciais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
